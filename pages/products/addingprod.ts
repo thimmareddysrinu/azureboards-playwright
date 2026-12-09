@@ -29,7 +29,7 @@ export class ProductsPage {
 
     async goto() {
         await this.page.goto(process.env.BASE_URL!)
-        await this.Tourkip.click()
+        // await this.Tourkip.click()
         await this.ShopButton.click()
         await this.productgrid.waitFor()
 
