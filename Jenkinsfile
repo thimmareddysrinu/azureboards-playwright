@@ -27,7 +27,7 @@ pipeline {
                 withCredentials([
                     string(credentialsId: 'app-base-url', variable: 'BASE_URL'),
                     usernamePassword(
-                        credentialsId: 'app-login-creds',
+                        credentialsId: 'app-login-cred',
                         usernameVariable: 'APP_EMAIL',
                         passwordVariable: 'APP_PASSWORD'
                     )
