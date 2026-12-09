@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Wireless Headphones",
+    "category": "Electronics",
+    "inStock": true,
+    "startsOrRating": "4.5",
+    "price": "$79.99"
+  },
+  {
+    "title": "Smart Watch",
+    "category": "Electronics",
+    "inStock": true,
+    "startsOrRating": "4.2",
+    "price": "$149.00"
+  },
+  {
+    "title": "Cotton T-Shirt",
+    "category": "Clothing",
+    "inStock": true,
+    "startsOrRating": "4.0",
+    "price": "$19.99"
+  },
+  {
+    "title": "Running Shoes",
+    "category": "Sports",
+    "inStock": false,
+    "startsOrRating": "4.6",
+    "price": "$89.50"
+  },
+  {
+    "title": "Coffee Maker",
+    "category": "Home",
+    "inStock": true,
+    "startsOrRating": "4.3",
+    "price": "$59.00"
+  },
+  {
+    "title": "Hardcover Novel",
+    "category": "Books",
+    "inStock": true,
+    "startsOrRating": "4.8",
+    "price": "$14.99"
+  },
+  {
+    "title": "Wooden Building Blocks",
+    "category": "Toys",
+    "inStock": true,
+    "startsOrRating": "4.7",
+    "price": "$24.00"
+  },
+  {
+    "title": "Yoga Mat",
+    "category": "Sports",
+    "inStock": true,
+    "startsOrRating": "4.4",
+    "price": "$29.99"
+  },
+  {
+    "title": "Desk Lamp",
+    "category": "Home",
+    "inStock": true,
+    "startsOrRating": "4.1",
+    "price": "$34.50"
+  },
+  {
+    "title": "Bluetooth Speaker",
+    "category": "Electronics",
+    "inStock": true,
+    "startsOrRating": "4.0",
+    "price": "$45.00"
+  },
+  {
+    "title": "Denim Jacket",
+    "category": "Clothing",
+    "inStock": false,
+    "startsOrRating": "4.3",
+    "price": "$64.99"
+  },
+  {
+    "title": "Cookbook: Easy Meals",
+    "category": "Books",
+    "inStock": true,
+    "startsOrRating": "4.6",
+    "price": "$22.00"
+  }
+]

@@ -1,5 +1,6 @@
 // @ts-check
-require('dotenv').config();
+import * as dotenv from 'dotenv';
+dotenv.config();
 import { defineConfig, devices } from '@playwright/test';
 
 /**
@@ -20,7 +21,7 @@ export default defineConfig({
 
   snapshotDir: './snapshots',
   snapshotPathTemplate: '{snapshotDir}/{testFilePath}/{arg}{-projectName}{-snapshotSuffix}{ext}',
-
+  
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,

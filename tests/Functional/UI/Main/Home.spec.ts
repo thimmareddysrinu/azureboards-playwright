@@ -3,7 +3,7 @@ import {ProductsPage}from '../../../../pages/products/addingprod'
 
 
 
-test.describe('Product Adding Flow', { tag: ['@UI', '@REGRESSION'] }, () => {
+test.describe('Product Adding Flow', { tag: [process.env.smoke_tag,process.env.regression_tag,process.env.ui_tag].filter((tag):tag is string=>tag !==undefined) }, () => {
   test('adding product and completing checkout', async ({ page, loginIfRequired }) => {
     const productName = 'Cotton T-Shirt';
     const productsPage = new ProductsPage(page);
