@@ -1,5 +1,6 @@
 // @ts-check
-require('dotenv').config();
+import * as dotenv from 'dotenv';
+dotenv.config();
 import { defineConfig, devices } from '@playwright/test';
 
 /**
@@ -20,7 +21,7 @@ export default defineConfig({
 
   snapshotDir: './snapshots',
   snapshotPathTemplate: '{snapshotDir}/{testFilePath}/{arg}{-projectName}{-snapshotSuffix}{ext}',
-
+  
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
@@ -33,7 +34,7 @@ export default defineConfig({
      baseURL: 'https://your-flighttickets-site.com',
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on',
-    headless: !!process.env.CI,
+    headless: process.env.CI ?true:false,
   },
 
   /* Configure projects for major browsers */
@@ -81,4 +82,3 @@ export default defineConfig({
   //   reuseExistingServer: !process.env.CI,
   // },
 });
-
