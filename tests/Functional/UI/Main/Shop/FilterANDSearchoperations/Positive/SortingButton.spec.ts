@@ -15,7 +15,7 @@ const sortCases: { value: string; compare: (a: Product, b: Product) => number }[
 
 test.describe('Sort products', () => {
     for (const { value, compare } of sortCases) {
-        test(`sort products by ${value}`, { tag: ["@regression", "@sanity"] }, async ({ page }) => {
+        test(`sort products by ${value}`, {tag:[process.env.regression_tag,process.env.smoke_tag].filter((tag): tag is string => tag !== undefined)}, async ({ page }) => {
             const searchFiltering = new SearchFiltering(page);
             await searchFiltering.goto();
 
