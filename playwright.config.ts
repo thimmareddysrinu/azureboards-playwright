@@ -26,15 +26,16 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
-  reporter: [['html', { open: 'never' }]],
+  reporter: [
+    ['html', { open: 'never' }],
+    ['allure-playwright', { outputFolder: 'allure-results' }],
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    /* Base URL to use in actions like `await page.goto('')`. */
-    // baseURL: 'http://localhost:3000',
-     baseURL: 'https://your-flighttickets-site.com',
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
+    baseURL: 'https://your-flighttickets-site.com',
     trace: 'on',
-    headless: !!process.env.CI,
+    // Runs headless in Azure DevOps (TF_BUILD) and other CI tools, headed locally
+    headless: !!(process.env.CI || process.env.TF_BUILD),
   },
 
   /* Configure projects for major browsers */
