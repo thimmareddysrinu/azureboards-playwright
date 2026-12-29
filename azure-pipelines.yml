@@ -18,3 +18,17 @@ steps:
 
 - script: npx playwright test
   displayName: 'Run Playwright tests'
+
+- task: PublishAllureReport@2
+  displayName: 'Publish Allure Report'
+  condition: succeededOrFailed()
+  inputs:
+    testResultsDir: 'allure-results'
+
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish Allure results'
+  condition: succeededOrFailed()
+  inputs:
+    targetPath: '$(System.DefaultWorkingDirectory)/allure-results'
+    artifact: 'allure-results'
+    publishLocation: 'pipeline'

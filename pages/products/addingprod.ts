@@ -12,6 +12,7 @@ export class ProductsPage {
     readonly placeorderbutton: Locator
     readonly checkoutorderbutton: Locator
     readonly nextbutton: Locator
+    readonly cartpageList: Locator
 
     constructor(page: Page) {
         this.page = page;
@@ -25,10 +26,12 @@ export class ProductsPage {
         this.checkoutorderbutton = this.page.getByTestId("confirm-order")
         this.placeorderbutton = this.page.getByTestId("place-order")
         this.nextbutton = this.page.getByTestId("step-next")
+
+        this.cartpageList=this.page.locator(".two-col")
     }
 
     async goto() {
-        await this.page.goto(process.env.BASE_URL!)
+        await this.page.goto(process.env.BASE_URL!,{waitUntil:"domcontentloaded"})
         // await this.Tourkip.click()
         await this.ShopButton.click()
         await this.productgrid.waitFor()
@@ -52,9 +55,21 @@ export class ProductsPage {
 
 
     }
-    async cartpage() {
+    async cartpage(productName: string) {
 
         await this.cartbutton.click()
+
+        const cartRight = this.cartpageList
+            .getByTestId(/^cart-row-/)
+            .filter({ hasText: productName });
+
+        await cartRight.waitFor()
+        const cartRightText = await cartRight.innerText()
+        return {
+            cartRightText,
+            title :cartRight.locator(".row").getByRole('link', { name: productName, exact: true }),
+            price:cartRight.getByTestId(/^cart-price-/)
+        }
 
 
 
